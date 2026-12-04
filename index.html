@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六年級社會 6-4「臺灣的城鄉與永續發展」互動探索站</title>
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --primary: #4F46E5;
+  --primary-dark: #3730A3;
+  --teal: #0D9488;
+  --teal-bg: #CCFBF1;
+  --amber: #D97706;
+  --amber-bg: #FEF3C7;
+  --rose: #E11D48;
+  --rose-bg: #FFE4E6;
+  --text: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+header {
+  background: linear-gradient(135deg, #1E1B4B 0%, #0F766E 100%);
+  color: #fff;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.badge {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  text-decoration: none;
+}
+.brand h1 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.controls { display: flex; align-items: center; gap: 10px; }
+.ctrl-btn {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.ctrl-btn.active { background: #fff; color: #1E1B4B; }
+.xp-pill {
+  background: #FEF3C7;
+  color: #92400E;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.nav-tabs {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tab-btn {
+  flex: 1 1 200px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+main { max-width: 1100px; margin: 20px auto 60px; padding: 0 16px; }
+.panel { display: none; animation: fadeIn 0.25s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card.done { border-top-color: var(--teal); background: #F0FDFA; }
+.tag {
+  display: inline-block;
+  background: #EEF2FF;
+  color: var(--primary-dark);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-amber { background: var(--amber); color: #fff; }
+.btn-outline { background: #fff; border: 1.5px solid #CBD5E1; color: var(--text); }
+.btn-sm { padding: 6px 12px; font-size: 0.88rem; }
+
+/* Interactive Timeline */
+.timeline-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tl-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.tl-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.tl-pill.visited { border-color: var(--teal); }
+.tl-detail {
+  background: linear-gradient(135deg, #EEF2FF, #F0FDFA);
+  border: 1.5px solid #C7D2FE;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* Classifier & Matching */
+.classify-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #F8FAFC;
+}
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.opt-btn:hover { border-color: var(--primary); background: #EEF2FF; }
+.opt-btn.correct { background: var(--teal-bg); border-color: var(--teal); color: #115E59; }
+.opt-btn.wrong { background: var(--rose-bg); border-color: var(--rose); color: #9F1239; }
+
+.fb-box {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.fb-ok { background: var(--teal-bg); border: 1.5px solid var(--teal); color: #115E59; }
+.fb-no { background: var(--rose-bg); border: 1.5px solid var(--rose); color: #9F1239; }
+
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-btn {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.match-btn.selected { border-color: var(--primary); background: #EEF2FF; }
+.match-btn.matched { border-color: var(--teal); background: var(--teal-bg); color: #115E59; cursor: default; }
+
+.dilemma-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 640px) { .dilemma-grid { grid-template-columns: 1fr; } }
+.pro-box { background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 12px; padding: 14px; }
+.con-box { background: #FFF1F2; border: 1px solid #FDA4AF; border-radius: 12px; padding: 14px; }
+
+.quiz-progress { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.quiz-bar { height: 100%; background: linear-gradient(90deg, #4F46E5, #0D9488); transition: width 0.3s; }
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+.meter-row { margin-bottom: 10px; }
+.meter-bg { height: 14px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.meter-fill { height: 100%; transition: width 0.4s ease; }
+.city-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 460px; margin: 14px auto; }
+.city-tile {
+  aspect-ratio: 1;
+  background: #F1F5F9;
+  border: 2px dashed #CBD5E1;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.city-tile:hover { border-color: var(--teal); background: #F0FDFA; }
+.city-tile.home { background: #FEF3C7; border: 2px solid #F59E0B; cursor: default; }
+.city-tile.built { background: #CCFBF1; border: 2px solid #0D9488; }
+.order-item {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 8px; font-weight: 700;
+}
+</style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <a href="../index.html" class="badge">6-4 單元</a>
+        <h1>臺灣的城鄉與永續發展</h1>
+      </div>
+      <div class="controls">
+        <button id="btn-sfx" class="ctrl-btn active" onclick="toggleSound()">🔔 音效</button>
+        <div class="xp-pill">⚡ <span id="xp-count">0</span> XP</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">🏙️ 城鄉與生活圈</button>
+    <button class="tab-btn" onclick="switchTab(1)">♻️ 垃圾減量數據室</button>
+    <button class="tab-btn" onclick="switchTab(2)">🌿 永續解方配對</button>
+    <button class="tab-btn" onclick="switchTab(3)">🏆 永續城鄉挑戰賽</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="panel-0">
+      <div class="box" style="border-top:4px solid var(--teal);margin-bottom:20px;">
+        <h2 style="margin-top:0;">🗺️ 15 分鐘生活圈規劃大師</h2>
+        <p style="color:var(--muted);">點擊下方空地，在步行或騎單車 15 分鐘的範圍內，為社區配置「🏥 診所、🏫 學校、🛒 市場、🌳 公園、🚌 公車站」等設施，打造低碳便利生活圈！</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">
+          <button class="btn btn-outline btn-sm" onclick="setFacility('🏥 診所')">🏥 診所</button>
+          <button class="btn btn-outline btn-sm" onclick="setFacility('🏫 學校')">🏫 學校</button>
+          <button class="btn btn-outline btn-sm" onclick="setFacility('🛒 市場')">🛒 市場</button>
+          <button class="btn btn-outline btn-sm" onclick="setFacility('🌳 公園')">🌳 公園</button>
+          <button class="btn btn-outline btn-sm" onclick="setFacility('🚌 公車站')">🚌 公車站</button>
+        </div>
+        <div style="text-align:center;font-weight:800;color:#0F766E;" id="city-tool-label">目前選擇：🏥 診所（點選格子建造）</div>
+        <div class="city-grid" id="city-grid"></div>
+        <div style="text-align:center;font-weight:800;" id="city-score">便利與減碳指數：0%（目標：配置 5 種不同設施！）</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card" id="card-c1">
+          <div>
+            <span class="tag">課次一・工業化</span>
+            <h3 style="margin:8px 0;">從農業到工業：南港區的縮影</h3>
+            <p style="margin:0;color:#334155;">早年南港多為農田，民國45年設立工業區後工廠超過700間，因廢氣被稱為「黑鄉」。近年成功轉型為軟體、文創（瓶蓋工廠台北製造所）與南港展覽館所在地！</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c1', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c2">
+          <div>
+            <span class="tag">課次一・都市化</span>
+            <h3 style="margin:8px 0;">工廠帶動服務業與人口集中</h3>
+            <p style="margin:0;color:#334155;">工廠提供穩定作息與收入，吸引鄉村人口移入；周邊陸續出現餐飲、超商、學校與醫院，都市規模不斷擴大。目前臺灣已有近 80% 人口居住在都市。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c2', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c3">
+          <div>
+            <span class="tag">課次一・環境新生</span>
+            <h3 style="margin:8px 0;">臺中綠川的整治與生態復原</h3>
+            <p style="margin:0;color:#334155;">戰後居民沿綠川搭房舍排廢水造成汙染。1970年民間發起守護行動，2016年起政府重新整治汙水與河岸景觀並成立巡守隊，讓綠川恢復生機。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c3', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c4">
+          <div>
+            <span class="tag">課次一・鄉村危機</span>
+            <h3 style="margin:8px 0;">高齡化與機械化耕作</h3>
+            <p style="margin:0;color:#334155;">青壯年外移使鄉村勞動力不足、人口高齡化，面臨耕地荒廢危機；部分農民開始使用收割機、無人機等機械化設備彌補人力。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c4', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c5">
+          <div>
+            <span class="tag">課次二・生活圈</span>
+            <h3 style="margin:8px 0;">生活圈的形成與一日生活圈</h3>
+            <p style="margin:0;color:#334155;">以住家為中心，飲食、工作、教育、醫療與休閒涵蓋的空間就是生活圈。高鐵、國道與捷運串聯起跨縣市通勤，形成南北「一日生活圈」。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c5', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c6">
+          <div>
+            <span class="tag">課次二・跨區合作</span>
+            <h3 style="margin:8px 0;">基北北桃平臺與 TPASS 月票</h3>
+            <p style="margin:0;color:#334155;">基隆、臺北、新北、桃園透過合作交流平臺共同決策（如晚上8–10點宣布颱風假）。民國112年行政院推出 TPASS 通勤月票（如中彰投苗每月999元），鼓勵搭乘大眾運輸。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c6', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c7">
+          <div>
+            <span class="tag">課次二・永續通勤</span>
+            <h3 style="margin:8px 0;">十五分鐘生活圈</h3>
+            <p style="margin:0;color:#334155;">長距離通勤容易塞車與影響健康。學者提倡「十五分鐘生活圈」，讓人在步行或騎單車15分鐘內滿足基本生活需求，減少壓力與空汙。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c7', this)">✓ 標記已讀 (+10 XP)</button>
+        </div>
+        <div class="card" id="card-c8">
+          <div>
+            <span class="tag">課次三・城鄉互賴</span>
+            <h3 style="margin:8px 0;">都市與鄉村的合作共生</h3>
+            <p style="margin:0;color:#334155;">鄉村提供稻米、蔬菜、漁畜產與廣大土地（如嘉義太保吸引科技業設廠）；都市分享醫療、教育與消費市場，彼此互相依賴。</p>
+          </div>
+          <button class="btn btn-teal btn-sm" style="align-self:flex-end;" onclick="markCard('c8', this)">✓ 標記已讀 (+10 XP)</button>
+        </div></div>
+    </section>
+
+    <section class="panel" id="panel-1">
+      <div class="box">
+        <h2 style="margin-top:0;">📉 臺北市歷年垃圾量趨勢圖（垃圾費隨袋徵收政策）</h2>
+        <p style="color:var(--muted);">民國89年起實施「垃圾費隨袋徵收」，民眾需購買專用垃圾袋，促使垃圾減量與資源回收，民國95年垃圾量降至低點！</p>
+        <div style="overflow-x:auto;">
+          <svg viewBox="0 0 620 250" style="max-width:650px;width:100%;height:auto;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;">
+            <line x1="50" y1="210" x2="590" y2="210" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="146" y1="25" x2="146" y2="210" stroke="#F59E0B" stroke-dasharray="5,5" stroke-width="2"/>
+            <text x="152" y="38" font-size="12" font-weight="800" fill="#D97706">民國89年實施隨袋徵收</text>
+            <polyline fill="none" stroke="#0D9488" stroke-width="3.5" points="70,54 165,108 260,158 355,151 450,146 545,140"/>
+            
+        <circle cx="70" cy="54" r="6" fill="#0D9488"/>
+        <text x="70" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">165萬噸</text>
+        <text x="70" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">民國85年</text>
+        <circle cx="165" cy="108" r="6" fill="#0D9488"/>
+        <text x="165" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">108萬噸</text>
+        <text x="165" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">民國90年</text>
+        <circle cx="260" cy="158" r="6" fill="#0D9488"/>
+        <text x="260" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">55萬噸</text>
+        <text x="260" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">民國95年</text>
+        <circle cx="355" cy="151" r="6" fill="#0D9488"/>
+        <text x="355" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">62萬噸</text>
+        <text x="355" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">民國100年</text>
+        <circle cx="450" cy="146" r="6" fill="#0D9488"/>
+        <text x="450" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">68萬噸</text>
+        <text x="450" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">民國105年</text>
+        <circle cx="545" cy="140" r="6" fill="#0D9488"/>
+        <text x="545" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">74萬噸</text>
+        <text x="545" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">民國110年</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 style="margin-top:0;">🛍️ 隨袋徵收省錢＆減塑計算機</h2>
+        <p style="color:var(--muted);">拖動滑桿看看：如果把每週倒垃圾的數量減少，一年可以省下多少專用垃圾袋費用與垃圾重量！</p>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <label style="font-weight:800;">每週使用 14 公升專用垃圾袋：<span id="bag-num">4</span> 袋</label>
+          <input type="range" min="1" max="10" value="4" oninput="calcTrash(this.value)" style="width:220px;accent-color:#0D9488;" />
+        </div>
+        <div id="trash-res" class="fb-box fb-ok" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="box">
+        <h2 style="margin-top:0;">⚖️ 政策比較：隨袋徵收 vs 隨水費徵收</h2>
+        <div class="dilemma-grid">
+          <div class="pro-box">
+            <strong>🛍️ 垃圾費隨袋徵收（雙北及少數地區）</strong>
+            <p style="margin:6px 0 0;">垃圾越多買越多袋子，能有效激勵民眾減量與分類回收；但需建立購買習慣並防範亂丟垃圾。</p>
+          </div>
+          <div class="con-box" style="background:#EEF2FF;border-color:#C7D2FE;">
+            <strong>💧 垃圾費隨水費徵收（多數縣市）</strong>
+            <p style="margin:6px 0 0;">依用水量計算處理費，徵收方便、不會因不想買袋而亂丟，但較難直接反映每戶實際製造的垃圾量。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-2">
+      <div class="box">
+        <h2 style="margin-top:0;">🌿 臺灣永續城鄉實戰配對</h2>
+        <p style="color:var(--muted);">點擊左邊的城鄉挑戰，再配對右邊課本中的真實永續解方！</p>
+        <div class="match-grid">
+          <div class="match-col" id="match-left"></div>
+          <div class="match-col" id="match-right"></div>
+        </div>
+        <div id="match-fb" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-3">
+      <div class="box" id="quiz-box"></div>
+    </section>
+  </main>
+
+  <script>
+    
+let soundOn = true;
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx = null;
+function playTone(freq, dur, type='sine', delay=0) {
+  if (!soundOn) return;
+  try {
+    if (!ctx) ctx = new AudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    g.gain.setValueAtTime(0.1, ctx.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(ctx.currentTime + delay);
+    o.stop(ctx.currentTime + delay + dur);
+  } catch(e) {}
+}
+function sfxOk() { playTone(523.25, 0.1); playTone(659.25, 0.14, 'sine', 0.08); }
+function sfxNo() { playTone(260, 0.15, 'triangle'); }
+function sfxClick() { playTone(440, 0.05); }
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('btn-sfx').classList.toggle('active', soundOn);
+}
+function fireConfetti() {
+  const c = document.getElementById('confetti-canvas');
+  if (!c) return;
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const x = c.getContext('2d');
+  const cols = ['#4F46E5','#0D9488','#F59E0B','#E11D48','#38BDF8'];
+  const parts = Array.from({length: 65}, () => ({
+    x: Math.random()*c.width, y: -10 - Math.random()*100,
+    vx: (Math.random()-0.5)*6, vy: 3 + Math.random()*5, r: 6,
+    col: cols[Math.floor(Math.random()*cols.length)]
+  }));
+  let f = 0;
+  function tick() {
+    x.clearRect(0,0,c.width,c.height);
+    parts.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; x.fillStyle=p.col; x.fillRect(p.x,p.y,p.r,p.r*0.7); });
+    if (++f < 100) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height);
+  }
+  tick();
+}
+
+let xp = 0;
+const xpKeys = new Set();
+function addXP(key, pts=10) {
+  if (key && xpKeys.has(key)) return;
+  if (key) xpKeys.add(key);
+  xp += pts;
+  document.getElementById('xp-count').textContent = xp;
+}
+
+function switchTab(idx) {
+  sfxClick();
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+
+    function markCard(id, btn) {
+      const el = document.getElementById('card-' + id);
+      if (!el.classList.contains('done')) {
+        el.classList.add('done');
+        btn.textContent = '✅ 已掌握';
+        sfxOk();
+        addXP('card-' + id, 10);
+      }
+    }
+
+    // 15-minute city grid
+    let curFac = '🏥 診所';
+    const gridData = Array(16).fill('');
+    gridData[5] = '🏠 我家';
+    function setFacility(f) {
+      sfxClick();
+      curFac = f;
+      document.getElementById('city-tool-label').textContent = '目前選擇：' + f + '（點選格子建造）';
+    }
+    function renderCity() {
+      const g = document.getElementById('city-grid');
+      g.innerHTML = gridData.map((val, i) => {
+        if (i === 5) return `<div class="city-tile home">🏠<span style="font-size:0.75rem;font-weight:800;">我家</span></div>`;
+        const built = val !== '';
+        return `<div class="city-tile ${built?'built':''}" onclick="placeFac(${i})">${built ? val.split(' ')[0] : '➕'}<span style="font-size:0.72rem;font-weight:700;">${built ? val.split(' ')[1] : '空地'}</span></div>`;
+      }).join('');
+      const uniq = new Set(gridData.filter((v, i) => v && i !== 5));
+      const pct = Math.min(100, uniq.size * 20);
+      document.getElementById('city-score').textContent = `便利與減碳指數：${pct}%（已配置 ${uniq.size} / 5 種設施）`;
+      if (uniq.size >= 5) { fireConfetti(); addXP('city-15m', 25); }
+    }
+    function placeFac(i) {
+      sfxOk();
+      gridData[i] = curFac;
+      renderCity();
+    }
+    renderCity();
+
+    // Trash bag calculator
+    function calcTrash(n) {
+      document.getElementById('bag-num').textContent = n;
+      const yearCost = n * 5 * 52; // ~5元/袋 * 52週
+      const saved = Math.max(0, (6 - n) * 5 * 52);
+      document.getElementById('trash-res').innerHTML = `每年專用垃圾袋花費約 <strong>${yearCost} 元</strong>。` +
+        (n <= 3 ? `🌟 太環保了！做好資源回收，比一般家庭每年少製造大量垃圾並省下約 <strong>${saved} 元</strong>！` : `💡 試著加強分類回收，把每週袋數降到 3 袋以下，就能省錢又減碳喔！`);
+      addXP('trash-calc', 10);
+    }
+    calcTrash(4);
+
+    const PAIRS = [{"l": "暴雨時攔截洪水、平時是休閒公園", "r": "彰化員林「龍燈公園滯洪池」", "k": 0}, {"l": "災後結合水土保持、紅茶與生態旅遊", "r": "南投魚池「澀水社區」", "k": 1}, {"l": "保護生長極緩慢的海岸生態與招潮蟹彈塗魚", "r": "桃園「觀新藻礁保護區」", "k": 2}, {"l": "透過咖啡合作社與搖滾樂行銷香蕉吸引青年返鄉", "r": "屏東「泰武咖啡」＆旗山「台青蕉樂團」", "k": 3}, {"l": "解決鄉村長者就醫與無公車路線的交通問題", "r": "「巡迴醫療」＆「幸福小黃／幸福巴士」", "k": 4}, {"l": "賽後轉型提供青年與弱勢可負擔的居住空間", "r": "新北「林口世大運選手村社會住宅」", "k": 5}, {"l": "兼顧都市綠地休憩與保育特殊火山生態", "r": "臺北市郊「陽明山國家公園」", "k": 6}];
+    let selL = null, matchedCount = 0;
+    function initMatch() {
+      const left = [...PAIRS];
+      const right = [...PAIRS].sort(() => Math.random() - 0.5);
+      document.getElementById('match-left').innerHTML = left.map(p => `<button class="match-btn" data-k="${p.k}" onclick="pickLeft(this)">${p.l}</button>`).join('');
+      document.getElementById('match-right').innerHTML = right.map(p => `<button class="match-btn" data-k="${p.k}" onclick="pickRight(this)">${p.r}</button>`).join('');
+    }
+    function pickLeft(btn) {
+      if (btn.classList.contains('matched')) return;
+      sfxClick();
+      document.querySelectorAll('#match-left .match-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selL = btn;
+    }
+    function pickRight(btn) {
+      if (btn.classList.contains('matched') || !selL) return;
+      if (selL.dataset.k === btn.dataset.k) {
+        selL.classList.remove('selected');
+        selL.classList.add('matched');
+        btn.classList.add('matched');
+        selL = null;
+        matchedCount++;
+        sfxOk();
+        addXP('match-' + matchedCount, 15);
+        if (matchedCount === PAIRS.length) {
+          document.getElementById('match-fb').innerHTML = '<div class="fb-box fb-ok">🎉 全部配對成功！你已掌握臺灣城鄉永續發展的核心案例！</div>';
+        }
+      } else {
+        sfxNo();
+        document.getElementById('match-fb').innerHTML = '<div class="fb-box fb-no">💡 這個案例解決的是另一項城鄉問題喔，再試試看！</div>';
+      }
+    }
+    initMatch();
+
+    const QUIZ = [{"q": "臺北市南港區早期因工廠林立、排放大量廢氣而被稱為什麼？", "opts": ["黑鄉", "科技島", "花園城市"], "ans": 0, "exp": "民國七十年代南港工廠超過700間，空汙嚴重被稱為「黑鄉」，近年已轉型為文創與軟體重鎮。"}, {"q": "工業化吸引人口移入工廠周邊，進而出現商店、學校、醫院使都市規模擴大的過程稱為什麼？", "opts": ["都市化", "高齡化", "地方創生"], "ans": 0, "exp": "工業化是都市化的重要動力，人口集中帶動服務業與公共設施興建，使都市規模擴大。"}, {"q": "下列哪一條河川在1970年由民間發起守護行動，2016年起政府重新整治後恢復優質景觀？", "opts": ["臺中市綠川", "高雄市愛河", "新北市淡水河"], "ans": 0, "exp": "臺中綠川戰後曾因沿河搭屋排廢水受汙染，經民間與政府整治後成為知名景點。"}, {"q": "臺北市自民國89年實施「垃圾費隨袋徵收」政策後，帶來什麼明顯效果？", "opts": ["民眾加強資源回收與減量，整體垃圾量大幅減少", "垃圾量增加一倍", "所有縣市都立刻免費發放垃圾袋"], "ans": 0, "exp": "垃圾量越多需買越大的專用垃圾袋，促使民眾主動減量與分類，有效減輕都市垃圾問題。"}, {"q": "關於「基北北桃合作交流平臺」，課本舉了哪一個常見的跨縣市共同決策例子？", "opts": ["晚上八點到十點共同宣布是否放颱風假", "一起決定全臺高鐵票價", "統一各縣市的學校制服"], "ans": 0, "exp": "因四縣市生活圈高度連結，颱風來襲時四位市長會共同討論並同步宣布颱風假。"}, {"q": "行政院推出的「TPASS 通勤月票」主要目的是什麼？", "opts": ["鼓勵民眾搭乘大眾運輸工具，減少塞車與事故", "限制民眾不能跨縣市工作", "取代所有的自行車道"], "ans": 0, "exp": "例如中彰投苗生活圈每月999元可搭公車、捷運、火車、客運與公共自行車，促進跨區通勤。"}, {"q": "學者鼓勵人們將日常活動控制在步行或騎單車15分鐘內，這個概念稱為什麼？", "opts": ["十五分鐘生活圈", "一日生活圈", "十大建設圈"], "ans": 0, "exp": "十五分鐘生活圈能降低長距離通勤的時間壓力，並減少移動產生的空氣汙染。"}, {"q": "為了讓鄉村就醫不便的長者與沒有公車經過的居民獲得服務，政府推動了什麼措施？", "opts": ["巡迴醫療與幸福小黃（幸福巴士）", "要求長者全部搬到臺北市", "關閉鄉村所有道路"], "ans": 0, "exp": "巡迴醫療把醫療帶進鄉村，幸福小黃／巴士則提供預約接駁，補強鄉村交通網絡。"}, {"q": "彰化縣員林市的「龍燈公園」平時供民眾休閒，暴雨時則發揮什麼功能？", "opts": ["滯洪池，攔截多餘雨水避免街道淹水", "火力發電廠", "大型垃圾掩埋場"], "ans": 0, "exp": "滯洪池是人工窪地或集水設施，能落實「與水共生」，承受暴雨衝擊。"}, {"q": "南投縣魚池鄉「澀水社區」在經歷地震與風災後，如何轉型為永續鄉村？", "opts": ["積極植樹整治野溪，並推廣紅茶與生態旅遊", "砍光所有樹木改建高樓", "完全禁止外地遊客進入"], "ans": 0, "exp": "澀水社區將水土保持與紅茶、生態旅遊結合，恢復土地災害承受力。"}, {"q": "桃園市觀音區與新屋區設立野生動物保護區，主要是為了保護哪一種生長極緩慢的生態？", "opts": ["藻礁生態系", "高山檜木林", "珊瑚礁熱帶雨林"], "ans": 0, "exp": "藻礁生長極為緩慢，一旦破壞難以復原，設立觀新藻礁保護區可守護螃蟹、彈塗魚等生物。"}, {"q": "根據課本「青年返鄉」的調查資料，過半數青年選擇返鄉工作最主要的原因是什麼？", "opts": ["陪伴家人", "鄉村房價比較高", "都市沒有網路"], "ans": 0, "exp": "調查顯示過半受訪者是為了「陪伴家人」，地方創生與三好政策也鼓勵青年返鄉圓夢。"}];
+    let qIdx = 0, qScore = 0, qAnswered = false;
+    function renderQuiz() {
+      const box = document.getElementById('quiz-box');
+      if (qIdx >= QUIZ.length) {
+        const rank = qScore >= 10 ? '🌍 永續發展大師' : qScore >= 7 ? '🏙️ 城鄉規劃師' : '💪 繼續加油';
+        box.innerHTML = `
+          <div style="text-align:center;padding:20px;">
+            <div style="font-size:3rem;">🏆</div>
+            <h2>測驗完成！稱號：${rank}</h2>
+            <p style="font-size:1.25rem;font-weight:800;">得分：${qScore} / ${QUIZ.length}</p>
+            <button class="btn btn-primary" onclick="qIdx=0;qScore=0;renderQuiz()">🔄 重新挑戰</button>
+          </div>`;
+        return;
+      }
+      const cur = QUIZ[qIdx];
+      qAnswered = false;
+      const pct = Math.round((qIdx / QUIZ.length) * 100);
+      box.innerHTML = `
+        <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
+        <span class="tag">第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+        <h3 style="margin:10px 0 14px;font-size:1.2rem;">${cur.q}</h3>
+        <div id="q-opts">${cur.opts.map((o, i) => `<button class="opt-btn" onclick="ansQuiz(${i}, this)">${o}</button>`).join('')}</div>
+        <div id="q-fb"></div>
+        <div id="q-next" style="margin-top:14px;display:none;">
+          <button class="btn btn-primary" onclick="qIdx++;renderQuiz()">下一題 ➡</button>
+        </div>`;
+    }
+    function ansQuiz(i, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const cur = QUIZ[qIdx];
+      const ok = (i === cur.ans);
+      const btns = document.querySelectorAll('#q-opts .opt-btn');
+      btns[cur.ans].classList.add('correct');
+      if (!ok) btn.classList.add('wrong');
+      if (ok) { qScore++; sfxOk(); addXP('q-' + qIdx, 15); } else { sfxNo(); }
+      document.getElementById('q-fb').innerHTML = `<div class="fb-box ${ok ? 'fb-ok' : 'fb-no'}">${ok ? '✅ ' : '💡 '}${cur.exp}</div>`;
+      document.getElementById('q-next').style.display = 'block';
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
